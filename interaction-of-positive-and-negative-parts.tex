@@ -1,0 +1,622 @@
+\documentclass[11pt]{article}
+%nocmap
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage[font=small,margin=1em]{caption}
+\usepackage{longtable,array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The interaction between the positive and negative parts of a polynomial},pdfauthor={Yitzchak Shmalo}}
+\emergencystretch=1em
+\pagestyle{plain}
+\interfootnotelinepenalty=10000
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+
+\title{\LARGE\bfseries The interaction between the positive and negative parts of a polynomial}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of
+Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research
+partnership with Axia (BRAG Research Partnership).}}
+\date{30 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a real function $f$ on the line or the circle with positive part $f_+$ and negative part $f_-$, let
+$G(f)=\iint f_+(x)f_-(y)\,|x-y|^{-1}dx\,dy$. This is one quarter of
+$\frac12\iint\bigl((f(x)-f(y))^2-(|f(x)|-|f(y)|)^2\bigr)|x-y|^{-1}dx\,dy$, the logarithmic energy that is lost
+when $f$ is replaced by $|f|$. We prove that the largest value of $G(f)$
+over real trigonometric polynomials of degree at most $N$ with unit $L^2$ norm is $\frac12\log N-\frac12\log\log N+O(1)$.
+The same expansion holds for polynomials of degree at most $N$ times $e^{-x^2/2}$ on the line. If only
+$\norm{f'}_2\le N\norm{f}_2$ is assumed on the circle, the second term becomes $-\frac14\log\log N$. In each case, when $G(f)$ is within
+$O(1)$ of the maximum, $|f|$ is within $O((\log N)^{-1/2})$ in $L^2$ of its average over a length much longer than the scale on which $f$ oscillates.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Let \phantomsection\label{nt:X}$X$ be the real line $\R$ or the circle $\T=\R/2\pi\mathbb Z$, and let $|x-y|$ be the distance on $X$. For a
+real function $f\in L^2(X)$ write \phantomsection\label{nt:pm}$f_+=\max(f,0)$ and $f_-=\max(-f,0)$, and put
+%
+\phantomsection\label{nt:G}%
+\begin{equation}\label{eq:G}
+ G(f)=\iint_{X\times X}\frac{f_+(x)\,f_-(y)}{|x-y|}\,dx\,dy .
+\end{equation}
+The kernel is not integrable near the diagonal, and $G(f)$ is finite only because a regular function has to pass through
+zero between a point where it is positive and a point where it is negative. If $ab<0$ then
+$(a-b)^2-(|a|-|b|)^2=4|ab|$, and the left side vanishes if $ab\ge0$. Hence
+\begin{equation}\label{eq:energy}
+ G(f)=\frac18\iint\frac{(f(x)-f(y))^2-(|f(x)|-|f(y)|)^2}{|x-y|}\,dx\,dy .
+\end{equation}
+On the line the kernel $|x-y|^{-1}$ is that of the logarithmic Laplacian, the operator with Fourier multiplier
+$2\log|\omega|$, for which Chen and Weth \cite[Theorem~1.1]{CW} proved the singular integral representation. Thus
+\eqref{eq:energy} measures the logarithmic energy that is lost when $f$ is replaced by $|f|$. That the
+corresponding energies of fractional order $s\in(0,1)$ strictly decrease under $f\mapsto|f|$ when $f$ changes sign is
+due to Musina and Nazarov, see \cite[Remark~2.5]{MN}; for $s>1$ the maps $f\mapsto|f|$ and $f\mapsto f_\pm$ are studied in
+\cite{MN2}. The first of these results concerns the sign of the difference of the energies. We determine how large the difference can be
+for a function of bounded frequency, up to a bounded error.
+
+\begin{theorem}\label{thm:circle}
+There is an absolute constant $C$ such that for every integer \phantomsection\label{nt:N}$N\ge3$
+\[
+ \Bigl|\,\max_f\frac{G(f)}{\norm f_2^2}-\Bigl(\tfrac12\log N-\tfrac12\log\log N\Bigr)\Bigr|\le C ,
+\]
+where $f$ runs over the nonzero real trigonometric polynomials on $\T$ of degree at most $N$.
+\end{theorem}
+
+On the line let \phantomsection\label{nt:V}$V_N$ be the space of functions $p(x)e^{-x^2/2}$ with $p$ a real polynomial of degree at most
+$N$. It is spanned by the first $N+1$ Hermite functions.
+
+\begin{theorem}\label{thm:line}
+The statement of Theorem~\ref{thm:circle} holds with $\T$ replaced by $\R$ and with $f$ running over the nonzero
+elements of $V_N$. The maximum over the nonzero odd elements of $V_N$ has the same expansion.
+\end{theorem}
+
+The degree enters the two theorems in different ways. A trigonometric polynomial of degree $N$ has frequencies up to
+$N$ on an interval of bounded length. A function in $V_N$ has frequencies up to order $\sqrt N$ on an interval of length
+of order $\sqrt N$. The common leading term is half the logarithm of the ratio of the longest to the shortest length
+available.
+
+The leading term is easily explained. If $|f|$ were constant and the sign of $f$ were independent at $x$ and
+$x+z$, the product $f(x)f(x+z)$ would be negative half of the time, and integration against $dz/z$ over all available
+scales gives $\frac12\log N$. The second term is the price of the zeros (Figure~\ref{fig:wave}). A polynomial of degree $N$ needs a length of
+order $1/N$ to change sign, and $|f|$ is small there. With \phantomsection\label{nt:Ksign}$K$ sign changes this costs a fraction of order $K/N$ of the
+mass at each scale, hence of order $(K/N)\log N$ in total. The scales between $1/N$ and $1/K$ contribute nothing, which
+costs $\frac12\log(N/K)$. The sum of the two costs is least when $K$ is of order $N/\log N$, and then it equals
+$\frac12\log\log N+O(1)$. The content of the upper bound is that a polynomial cannot do better by
+concentrating its zeros, or by changing sign where its amplitude is small.
+
+The bound on the frequency cannot be replaced by a bound on the derivative in the mean.
+
+\begin{theorem}\label{thm:sobolev}
+There is an absolute constant $C$ such that for every $N\ge3$
+\[
+ \Bigl|\,\sup_f\frac{G(f)}{\norm f_2^2}-\Bigl(\tfrac12\log N-\tfrac14\log\log N\Bigr)\Bigr|\le C ,
+\]
+where $f$ runs over the nonzero real functions in \phantomsection\label{nt:H1}$H^1(\T)$ with $\norm{f'}_2\le N\norm f_2$.
+\end{theorem}
+
+Here a function may change sign over a length much smaller than $1/N$, provided that it does so rarely.
+
+The proofs show what nearly extremal functions look like. Let
+\phantomsection\label{nt:rho}$\rho(y)=\frac2\pi(1+y^2)^{-2}$, a probability density, and
+\phantomsection\label{nt:rhol}$\rho_\lambda(y)=\lambda^{-1}\rho(y/\lambda)$.
+
+\begin{corollary}\label{cor:flat}
+For every \phantomsection\label{nt:M}$M>0$ there is $C_M$ with the following property. Let $f$ be a real trigonometric polynomial of degree at most
+$N$ with $\norm f_2=1$ and $G(f)\ge\frac12\log N-\frac12\log\log N-M$. Then, with $\lambda=N^{-1/2}$,
+\[
+ \bigl\|\,|f|-|f|*\rho_\lambda\bigr\|_2^2\le\frac{C_M}{\log N}.
+\]
+The same holds for $f\in V_N$ with $\lambda=1$, and in the setting of Theorem~\ref{thm:sobolev} with
+$\frac12\log\log N$ replaced by $\frac14\log\log N$.
+\end{corollary}
+
+So $|f|$ is close to a function that varies on the scale $\lambda$, which is far longer than the shortest available
+length, and the oscillation of $f$ consists almost entirely of changes of sign.
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/wave.pdf}
+\caption{Left: a square wave smoothed to a trigonometric polynomial $s$ of degree at most $14$, and $|s|$. Right: the
+mean $a(x)$ over $\theta$ of the negative part of $s(\theta)s(\theta+x)$, compared with that of the square wave, whose
+mean over $x$ is $\frac12$.}
+\label{fig:wave}
+\end{figure}
+
+\paragraph{Displacements that depend on the point.} Let \phantomsection\label{nt:varphi}$\varphi$ be a measurable function that is positive almost
+everywhere on $\R$. For fixed $y$ the substitution $z=t\varphi(y)$ preserves the measure $dt/t$, so by Tonelli's theorem
+\begin{equation}\label{eq:profile}
+ \int_0^\infty\!\int_\R\bigl(f(y)f(y+t\varphi(y))\bigr)_-\,dy\,\frac{dt}t=G(f).
+\end{equation}
+In particular, for every such $\varphi$ the quantity
+$\int_0^\infty\bigl(\int_\R f(y)f(y+t\varphi(y))dy\bigr)_-\,dt/t$, in which the integral in $y$ is taken first, is at
+most $\frac12\log N-\frac12\log\log N+O(1)$ for $f\in V_N$ of unit norm.
+
+\section{Notation and the correlation functions}\label{sec:prelim}
+
+All functions are real unless stated otherwise. Norms are $L^2$ norms on $X$ if no index is given. The letter
+\phantomsection\label{nt:C}$C$ denotes an absolute constant that may change from line to line. The Fourier transform
+\phantomsection\label{nt:hat}$\hat f(\omega)=(2\pi)^{-1/2}\int f(y)e^{-i\omega y}dy$ is unitary, with $\omega\in\R$ on the line and
+$\omega\in\mathbb Z$ with counting measure on the circle. Functions on $\T$ are regarded as periodic functions on
+$\R$ when they are convolved with a function on $\R$, and their norms are over a period.
+
+For $f\in L^2(X)$ and $z>0$ let
+%
+\phantomsection\label{nt:A}\phantomsection\label{nt:B}%
+\[
+ A(z)=\int_X\bigl(f(x)f(x+z)\bigr)_-\,dx,\qquad
+ B_f(z)=\int_Xf(x)f(x+z)\,dx .
+\]
+Each unordered pair of points has the form $\{x,x+z\}$ with $z>0$, and with $z<\pi$ on the circle, for exactly one $x$ and
+$z$, up to a null set. Hence
+%
+\phantomsection\label{nt:R0}%
+\begin{equation}\label{eq:GA}
+ G(f)=\int_0^{R_0}A(z)\,\frac{dz}z,\qquad R_0=\pi\text{ on }\T,\quad R_0=\infty\text{ on }\R .
+\end{equation}
+Since $2(ab)_-=|a||b|-ab$,
+\begin{equation}\label{eq:AB}
+ 2A(z)=B_{|f|}(z)-B_f(z).
+\end{equation}
+By Plancherel's theorem $B_f(z)=\int|\hat f(\omega)|^2\cos(\omega z)\,d\omega$. For $0<\alpha\le\beta$ and real $\omega$,
+\begin{equation}\label{eq:cos}
+ -3\le\int_\alpha^\beta\cos(\omega z)\frac{dz}z\le\min\Bigl(\log\frac\beta\alpha,\ \log^+\frac1{|\omega|\alpha}\Bigr)+3 .
+\end{equation}
+Indeed, put $r=|\omega|z$. The part with $r\le1$ is nonnegative and at most the stated minimum, and for
+$1\le a\le b$ an integration by parts gives
+$|\int_a^b\cos r\,dr/r|\le\frac1a+\frac1b+\int_a^br^{-2}dr\le3$.
+From \eqref{eq:AB}, \eqref{eq:cos} and $B_{|f|}\le\norm f^2$ we get, if $\norm f=1$,
+\begin{equation}\label{eq:trivial}
+ \int_\alpha^\beta A(z)\frac{dz}z\le\frac12\log\frac\beta\alpha+\frac32 .
+\end{equation}
+
+\section{Two estimates for the upper bounds}\label{sec:upper}
+
+Let $f$ be continuous with $\norm f=1$, and let \phantomsection\label{nt:lambda}$0<\lambda\le1$ be a length. Put
+%
+\phantomsection\label{nt:g}\phantomsection\label{nt:u}\phantomsection\label{nt:v}\phantomsection\label{nt:D}%
+\[
+ g=|f|,\qquad u=g*\rho_\lambda,\qquad v=g-u,\qquad D=\norm v .
+\]
+Since $\sqrt{1+y^2}\le(1+|s|)\sqrt{1+(y+s)^2}$, we have $\rho(y+s)\le(1+|s|)^4\rho(y)$ for all $y$ and $s$. As $g\ge0$
+this gives
+\begin{equation}\label{eq:harnack}
+ u(x+s)\le(1+|s|/\lambda)^4\,u(x)\qquad(x,s\in\R).
+\end{equation}
+The Fourier multiplier of convolution with $\rho_\lambda$ is $(1+\lambda|\omega|)e^{-\lambda|\omega|}$. It lies
+in $[0,1]$ and is at least $1-\frac12\lambda^2\omega^2$. In particular $D\le1$.
+
+\subsection{Long displacements}
+
+\begin{lemma}\label{lem:long}
+Let \phantomsection\label{nt:R}$R\ge\lambda$ and $S=R/\lambda$. Then
+\[
+ \int_\lambda^RA(z)\frac{dz}z\le\frac12\Bigl(1-\frac{D^2}2\Bigr)\log S+4 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let \phantomsection\label{nt:mu}$\mu$ be the probability measure $|\hat g(\omega)|^2d\omega$ and let $\omega_0=(\lambda R)^{-1/2}$, so that
+$\lambda\omega_0=S^{-1/2}$. By \eqref{eq:cos},
+\[
+ \int_\lambda^RB_g(z)\frac{dz}z\le\log S\cdot\mu(|\omega|<\omega_0)+\tfrac12\log S\cdot\mu(|\omega|\ge\omega_0)+3
+ =\log S\,\bigl(1-\tfrac12\mu(|\omega|\ge\omega_0)\bigr)+3 .
+\]
+The multiplier of $g\mapsto v$ lies between $0$ and $\min(1,\frac12\lambda^2\omega^2)$, hence
+$D^2\le\mu(|\omega|\ge\omega_0)+\frac14S^{-2}$. Since $\frac18S^{-2}\log S\le1$, the integral of $B_g$ is at most
+$(1-\frac12D^2)\log S+4$. Now use \eqref{eq:AB} and the lower bound in \eqref{eq:cos} for $B_f$.
+\end{proof}
+
+\subsection{Short displacements}
+
+Let \phantomsection\label{nt:h}$0<h\le\lambda$. Fix an even Schwartz function \phantomsection\label{nt:Phi}$\Phi$ on $\R$
+whose multiplier $\int\Phi(y)e^{-i\omega y}dy$ takes values in $[0,1]$, equals $1$ for $|\omega|\le3$ and
+vanishes for $|\omega|\ge6$. Put $\Phi_h(y)=h^{-1}\Phi(y/h)$ and
+%
+\phantomsection\label{nt:r}%
+\begin{equation}\label{eq:r}
+ r=f-\Phi_h*f .
+\end{equation}
+
+\begin{lemma}\label{lem:short}
+Let $f$ be smooth with $r',r''\in L^2(X)$, and let $h\le z\le\lambda/20$. Then
+\[
+ A(z)\le C\Bigl(\frac zh\,D^2+h^2\norm{r'}^2+h^2\norm{r''}^2\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $x$ and write $u=u(x)$. By \eqref{eq:harnack} and $(1+\frac1{20})^4<\frac54$,
+\begin{equation}\label{eq:close}
+ \tfrac34u\le u(y)\le\tfrac54u\qquad(x\le y\le x+z).
+\end{equation}
+
+Suppose first that $|v(x)|\ge u/4$ or $|v(x+z)|\ge u/4$, and put \phantomsection\label{nt:wsum}$w=|v(x)|+|v(x+z)|$. Then $u\le4w$, so $|f(x)|\le5w$
+and $|f(x+z)|\le6w$. The integral of $|f(x)f(x+z)|$ over these $x$ is at most $30\int w^2\le120D^2$.
+
+Suppose next that $|v(x)|$ and $|v(x+z)|$ are less than $u/4$ and that $f(x)f(x+z)<0$. Then $|f(x)|$ and $|f(x+z)|$ are
+at least $\frac12u$ and at most $\frac32u$, so that $|f(x)f(x+z)|\le3u^2$. By continuity there is an interval
+\phantomsection\label{nt:I}$I\subset[x,x+z]$ such that $f$ vanishes at one end of $I$, $|f|=u/4$ at the other end, and $|f|\le u/4$ on $I$
+(Figure~\ref{fig:transition}). By \eqref{eq:close}, $|v|\ge\frac34u-\frac14u=\frac12u$ on $I$, and therefore
+\begin{equation}\label{eq:I}
+ u^2|I|\le4\int_x^{x+z}v(y)^2\,dy .
+\end{equation}
+
+Let \phantomsection\label{nt:kappa}$\kappa=|\Phi'|$ and $\kappa_h(y)=h^{-1}\kappa(y/h)$. For $y\in I$ we have
+$h|(\Phi_h*f)'(y)|\le(\kappa_h*g)(y)\le(\kappa_h*u)(y)+(\kappa_h*|v|)(y)$. By \eqref{eq:harnack} and $h\le\lambda$,
+$(\kappa_h*u)(y)\le u(y)\int\kappa(s)(1+|s|)^4ds\le C_1u$ with an absolute constant $C_1\ge1$. Hence
+\begin{equation}\label{eq:bernstein}
+ h|f'(y)|\le C_1u+(\kappa_h*|v|)(y)+h|r'(y)|\qquad(y\in I).
+\end{equation}
+Let $c_0=1/(8C_1)$. If $|I|\ge c_0h$, then \eqref{eq:I} gives $u^2\le4(c_0h)^{-1}\int_x^{x+z}v^2$. If $|I|<c_0h$, then by
+the mean value theorem there is a point of $I$ at which $h|f'|\ge hu/(4|I|)>2C_1u$, and \eqref{eq:bernstein} gives
+\[
+ u\le\sup_{[x,x+z]}\kappa_h*|v|+h\sup_{[x,x+z]}|r'| .
+\]
+In both cases
+\[
+ |f(x)f(x+z)|\le3u(x)^2\le\frac Ch\int_x^{x+z}v^2+C\sup_{[x,x+z]}(\kappa_h*|v|)^2+Ch^2\sup_{[x,x+z]}|r'|^2 .
+\]
+We integrate over $x$. The first term gives $C(z/h)D^2$. For the second, let
+\phantomsection\label{nt:kappastar}$\kappa^*(y)=\sup_{|s|\le1}\kappa(y+s)$, which is integrable, and $\kappa^*_h(y)=h^{-1}\kappa^*(y/h)$. The interval
+$[x,x+z]$ is covered by at most $2z/h$ intervals $[x+jh,x+(j+1)h]$, and on each of them
+$\kappa_h*|v|\le(\kappa^*_h*|v|)(x+jh)$. By Young's inequality
+the integral of the second term is at most $C(z/h)D^2$. For the third, on an interval $J$ of length $z\le1$ we have
+$\sup_J|r'|^2\le2z^{-1}\int_J|r'|^2+2z\int_J|r''|^2$, and integration over $x$ gives
+$Ch^2(\norm{r'}^2+\norm{r''}^2)$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/transition.pdf}
+\caption{A sign change between $x$ and $x+z$. On the thick interval $I$ the function $|f|$ is at most a quarter of
+$u$, so that $v=|f|-u$ is large there.}
+\label{fig:transition}
+\end{figure}
+
+\subsection{Summation over scales}
+
+\begin{lemma}\label{lem:sum}
+Let $0<h\le\lambda\le1$, $R\ge\lambda$ and \phantomsection\label{nt:L}$L\ge3$ satisfy $20hL\le\lambda$ and $R/\lambda\ge e^{L/2}$, and suppose
+that
+\begin{equation}\label{eq:hyp}
+ A(z)\le Q\Bigl(\frac zhD^2+\frac1L\Bigr)\quad(h\le z\le\lambda/20)
+\end{equation}
+with a constant \phantomsection\label{nt:Q}$Q$. Then
+\[
+ \int_h^RA(z)\frac{dz}z\le\frac12\log\frac Rh-\frac12\log L+\frac12\log(1+LD^2)-\frac{LD^2}8+C(1+Q).
+\]
+\end{lemma}
+
+\begin{proof}
+Let \phantomsection\label{nt:eta}$\eta=D^2+1/L$ and \phantomsection\label{nt:z1}$z_1=h/\min(\eta,1)$. Then $h\le z_1\le hL\le\lambda/20$. By \eqref{eq:hyp}
+the integral over $[h,z_1]$ is at most $Q(D^2z_1/h+L^{-1}\log L)\le2Q$. By \eqref{eq:trivial},
+the integral over $[z_1,\lambda]$ is at most $\frac12\log(\lambda/h)+\frac12\log\eta+\frac32$. By Lemma~\ref{lem:long}
+the integral over $[\lambda,R]$ is at most $\frac12\log(R/\lambda)-\frac14D^2\log(R/\lambda)+4$, and
+$\log(R/\lambda)\ge L/2$. It remains to add the three bounds and to write $\eta=(1+LD^2)/L$.
+\end{proof}
+
+The function $\frac12\log(1+t)-t/8$ is bounded above for $t\ge0$ and tends to $-\infty$ as $t\to\infty$. The first
+fact gives the upper bounds in the theorems, and the second gives Corollary~\ref{cor:flat}.
+
+\section{Proof of the upper bounds}\label{sec:proofs}
+
+Assume that $\norm f=1$ and put $L=\log N$. For real $a,b$ we have $4(ab)_-\le(a-b)^2$. Hence
+$A(z)\le\frac14\norm{f(\cdot+z)-f}^2\le\frac14z^2\norm{f'}^2$, and
+\begin{equation}\label{eq:smallz}
+ \int_0^hA(z)\frac{dz}z\le\frac{h^2\norm{f'}^2}8 .
+\end{equation}
+It is enough to treat large $N$. For bounded $N$ the ratios $G(f)/\norm f^2$ are bounded by \eqref{eq:smallz} and
+\eqref{eq:trivial}, together with \eqref{eq:largez} below on the line, and in Corollary~\ref{cor:flat} we have $D\le1$.
+
+\subsection{The circle}\label{sec:circle}
+
+Take $h=1/N$, $\lambda=N^{-1/2}$ and $R=\pi$. For a trigonometric polynomial of degree at most $N$ we have $r=0$ in
+\eqref{eq:r} and $\norm{f'}\le N$. By Lemma~\ref{lem:short} the hypothesis \eqref{eq:hyp} holds with an absolute $Q$, and
+Lemma~\ref{lem:sum} and \eqref{eq:smallz} give
+\begin{equation}\label{eq:final}
+ G(f)\le\tfrac12\log N-\tfrac12\log\log N+\tfrac12\log(1+D^2\log N)-\tfrac18D^2\log N+C .
+\end{equation}
+This proves the upper bound in Theorem~\ref{thm:circle} and Corollary~\ref{cor:flat} for the circle.
+
+\subsection{The line}\label{sec:line}
+
+Let \phantomsection\label{nt:hj}$h_0,h_1,\dots$ be the normalized Hermite functions, the eigenfunctions of $-d^2/dx^2+x^2$ with eigenvalues
+$2j+1$. They satisfy $\hat h_j=(-i)^jh_j$, and $h_0,\dots,h_N$ span $V_N$. For $f\in V_N$ with $\norm f=1$,
+\begin{equation}\label{eq:osc}
+ \norm{f'}^2+\norm{xf}^2\le2N+1 .
+\end{equation}
+Take $h=N^{-1/2}$, $\lambda=1$ and $R=\sqrt N$. The integral over $(0,h)$ is bounded by \eqref{eq:smallz}. For $z\ge R$ we
+use $\int_0^\infty A(z)dz\le\norm f_1^2$ and
+\[
+ \norm f_1^2\le\int_\R\frac{dx}{1+x^2/N}\int_\R(1+x^2/N)f^2dx\le\pi\sqrt N(3+N^{-1}),
+\]
+which give
+\begin{equation}\label{eq:largez}
+ \int_{\sqrt N}^\infty A(z)\frac{dz}z\le4\pi .
+\end{equation}
+
+We bound the function $r$ of \eqref{eq:r}. By Mehler's formula, for $0<\tau<1$,
+\[
+ \sum_{j\ge0}\tau^jh_j(\omega)^2=\bigl(\pi(1-\tau^2)\bigr)^{-1/2}\exp\Bigl(-\frac{1-\tau}{1+\tau}\,\omega^2\Bigr).
+\]
+Take $\tau=\frac14$, multiply by $e^{\omega^2/2}$ and integrate. The right side has integral $\sqrt{32/3}<4$, so
+$\int h_j^2e^{\omega^2/2}d\omega\le4^{j+1}$. By the Cauchy--Schwarz inequality
+$|\hat f|^2\le\sum_{j\le N}h_j^2$, hence $\int|\hat f|^2e^{\omega^2/2}d\omega\le6\cdot4^N$. The function $\hat r$ vanishes
+for $|\omega|\le3\sqrt N$ and $|\hat r|\le|\hat f|$. Since $(\omega^2+\omega^4)e^{-\omega^2/2}$ is decreasing for
+$\omega\ge3$,
+\[
+ \norm{r'}^2+\norm{r''}^2\le\int_{|\omega|\ge3\sqrt N}(\omega^2+\omega^4)|\hat f|^2d\omega
+ \le90N^2e^{-9N/2}\cdot6\cdot4^N\le Ce^{-3N} .
+\]
+So \eqref{eq:hyp} holds with an absolute $Q$, and Lemma~\ref{lem:sum} with $R/h=N$ gives \eqref{eq:final} again. This
+proves the upper bound in Theorem~\ref{thm:line} and Corollary~\ref{cor:flat} for $V_N$.
+
+\subsection{The Sobolev ball}\label{sec:sobolev}
+
+Let $f\in H^1(\T)$ with $\norm f=1$ and $\norm{f'}\le N$, and take $h=1/N$, $\lambda=N^{-1/2}$, $R=\pi$. Let
+$h\le z\le\lambda/20$. We repeat the proof of Lemma~\ref{lem:short} up to \eqref{eq:I}. In the second case the change of
+$|f|$ over $I$ is $u/4$, so $u^2/16\le|I|\int_x^{x+z}|f'|^2$. Multiplication by \eqref{eq:I} gives
+\[
+ u(x)^2\le8\Bigl(\int_x^{x+z}v^2\Bigr)^{1/2}\Bigl(\int_x^{x+z}|f'|^2\Bigr)^{1/2} .
+\]
+Integration over $x$ and the Cauchy--Schwarz inequality yield
+\begin{equation}\label{eq:sobA}
+ A(z)\le C\Bigl(D^2+\frac zhD\Bigr)\qquad(h\le z\le\lambda/20).
+\end{equation}
+Let $\eta=D^2+1/L$ and now $z_1=h\min(\eta,1)^{-1/2}$. The integral of \eqref{eq:sobA} over $[h,z_1]$ against $dz/z$ is at
+most $C(D^2\log(z_1/h)+Dz_1/h)\le C$. The integral over $[z_1,\lambda]$ is at most
+$\frac12\log(\lambda/h)+\frac14\log\eta+\frac32$, and Lemma~\ref{lem:long} applies on $[\lambda,R]$ as before. The sum is
+\[
+ G(f)\le\tfrac12\log N-\tfrac14\log\log N+\tfrac14\log(1+D^2\log N)-\tfrac18D^2\log N+C ,
+\]
+which proves the upper bound in Theorem~\ref{thm:sobolev} and the last statement of Corollary~\ref{cor:flat}.
+
+\section{Smoothed square waves}\label{sec:lower}
+
+Let \phantomsection\label{nt:sigma}$\sigma$ be the $2\pi$-periodic function equal to the sign of $\sin\theta$. For a bounded odd
+$2\pi$-periodic function \phantomsection\label{nt:s}$s$ put
+%
+\phantomsection\label{nt:a}\phantomsection\label{nt:m}%
+\[
+ a(x)=\frac1{2\pi}\int_0^{2\pi}\bigl(s(\theta)s(\theta+x)\bigr)_-\,d\theta,\qquad
+ m=\frac1{2\pi}\int_0^{2\pi}|s(\theta)|\,d\theta .
+\]
+Since $2(\alpha\beta)_-=|\alpha||\beta|-\alpha\beta$ and $s$ has mean zero, the mean of $a$ over a period is
+$\frac12m^2$. If $|s|\le1$ then $0\le a\le1$, and an integration by parts, applied to the bounded periodic primitive of
+$a-\frac12m^2$, gives
+\begin{equation}\label{eq:amean}
+ \int_1^\beta a(x)\frac{dx}x\ge\tfrac12m^2\log\beta-C\qquad(\beta\ge1).
+\end{equation}
+
+For the polynomial cases let \phantomsection\label{nt:n}$n=\lceil\log N\rceil$ and let $s=\sigma*J_n$ be the convolution over $\T$ with the
+Jackson kernel \phantomsection\label{nt:J}$J_n$, a nonnegative even trigonometric polynomial of degree at most $n$ with integral one and
+$\int_{-\pi}^\pi|t|J_n(t)dt\le C/n$; see \cite[Chapter~7]{DL}. Then $s$ is an odd trigonometric polynomial of degree at
+most $n$, $|s|\le1$, and since $\int_0^{2\pi}|\sigma(\theta-t)-\sigma(\theta)|d\theta\le4|t|$ the mean of $|s-\sigma|$ is at
+most $C/n$. Hence
+\begin{equation}\label{eq:m}
+ m\ge1-C/n .
+\end{equation}
+
+\subsection{The circle}
+
+Let $N$ be so large that $n\le N$, let $K=\lfloor N/n\rfloor$ and $f(x)=(2\pi)^{-1/2}s(Kx)$. This is a real trigonometric
+polynomial of degree at most $N$ with $\norm f\le1$, and $A(z)=a(Kz)$. By \eqref{eq:GA}, \eqref{eq:amean} and
+\eqref{eq:m},
+\[
+ G(f)\ge\int_{1/K}^\pi a(Kz)\frac{dz}z\ge\tfrac12(1-C/n)\log(\pi K)-C\ge\tfrac12\log N-\tfrac12\log\log N-C .
+\]
+This completes the proof of Theorem~\ref{thm:circle}.
+
+For Theorem~\ref{thm:sobolev} take instead $s(\theta)=\sigma(\theta)\min(1,n\operatorname{dist}(\theta,\pi\mathbb Z))$.
+Then \eqref{eq:m} holds, the mean of $s'^2$ is $2n/\pi$ and the mean of $s^2$ is at least $\frac14$. With
+$K=\lfloor N/(2\sqrt n)\rfloor$ the function $f(x)=(2\pi)^{-1/2}s(Kx)$ satisfies
+\[
+ \norm{f'}^2\le\frac{N^2}{4n}\cdot\frac{2n}\pi=\frac{N^2}{2\pi}\le N^2\norm f^2 .
+\]
+As before $G(f)\ge\frac12\log K-C\ge\frac12\log N-\frac14\log\log N-C$, and $\norm f\le1$. This completes the proof of
+Theorem~\ref{thm:sobolev}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics{figures/second_term.pdf}
+\caption{The largest value of $G(f)/\norm f^2$ found among functions of the form $s(Kx)$ as in Section~\ref{sec:lower},
+with $n$ varied, minus $\frac12\log N$, for $N$ from $10^2$ to $10^{48}$. For large $N$ the slopes are close to
+$-\frac12$ for polynomials and $-\frac14$ for the Sobolev ball.}
+\label{fig:second}
+\end{figure}
+
+\subsection{The line}
+
+Let \phantomsection\label{nt:chi}$\chi\ge0$ be an even function in $C_c^\infty(-1,1)$ with $\norm\chi=1$. Let $s=\sigma*J_n$ as above and put
+%
+\phantomsection\label{nt:W}\phantomsection\label{nt:U}%
+\[
+ W=\tfrac14\sqrt N,\qquad K=\frac{\sqrt N}{4n},\qquad \chi_W(y)=W^{-1/2}\chi(y/W),\qquad
+ U(y)=\chi_W(y)s(Ky).
+\]
+
+\begin{lemma}\label{lem:proj}
+Let \phantomsection\label{nt:P}$P_N$ be the orthogonal projection of $L^2(\R)$ onto $V_N$. Then $\norm{U-P_NU}\le C/N$.
+\end{lemma}
+
+\begin{proof}
+In this proof functions may be complex and $V_N$ is the complex span. For real $q,p$ let
+\phantomsection\label{nt:coh}$\psi_{q,p}(y)=\pi^{-1/4}e^{ipy}e^{-(y-q)^2/2}$ and
+$\mathcal SF(q,p)=\int F(y)\overline{\psi_{q,p}(y)}\,dy$. Then
+$(2\pi)^{-1/2}\mathcal S$ is an isometry of $L^2(\R)$ into $L^2(\R^2)$, and
+$F=(2\pi)^{-1}\iint\mathcal SF\,\psi_{q,p}\,dq\,dp$. Moreover
+$|\langle\psi_{q,p},h_j\rangle|^2=e^{-\varrho}\varrho^j/j!$ with
+$\varrho=(q^2+p^2)/2$. Hence, for $q^2+p^2\le N$, the Chernoff bound for a Poisson variable gives
+\[
+ \norm{\psi_{q,p}-P_N\psi_{q,p}}^2\le e^{N-\varrho}(\varrho/N)^N\le(\sqrt e/2)^N .
+\]
+Split the integral for $U$ according to whether $q^2+p^2\le N$ or not. By the Cauchy--Schwarz inequality the first part
+contributes at most $C\sqrt N(\sqrt e/2)^{N/2}$ to $\norm{U-P_NU}$. The second part contributes at most the $L^2$ norm
+of $\mathcal SU$ over $q^2+p^2>N$, where $|q|$ or $|p|$ exceeds $\frac7{10}\sqrt N$. By Plancherel's theorem in $p$,
+\[
+ \int|\mathcal SU(q,p)|^2dp=2\pi^{1/2}\int U(y)^2e^{-(y-q)^2}dy ,
+\]
+and $U$ vanishes for $|y|>\frac14\sqrt N$, so the square of $|\mathcal SU|$ has integral $O(e^{-N/10})$ over the region
+$|q|>\frac7{10}\sqrt N$. Similarly
+$\int|\mathcal SU(q,p)|^2dq=2\pi^{1/2}\int|\hat U(\omega)|^2e^{-(\omega-p)^2}d\omega$, and the integral over the region
+$|p|>\frac7{10}\sqrt N$ is at most
+$C\int_{|\omega|\ge\sqrt N/2}|\hat U|^2d\omega+Ce^{-N/50}$. Now
+$\hat U(\omega)=\sum_{|\nu|\le n}s_\nu\hat\chi_W(\omega-K\nu)$, where the Fourier
+coefficients $s_\nu$ of $s$ have modulus at most $1$ and $K|\nu|\le\frac14\sqrt N$. Since
+$\hat\chi_W(\omega)=W^{1/2}\hat\chi(W\omega)$ and $\hat\chi$ is a Schwartz function,
+\[
+ \int_{|\omega|\ge\sqrt N/2}|\hat U|^2d\omega\le(2n+1)^2\int_{|\omega|\ge\sqrt N/4}|\hat\chi_W|^2d\omega
+ =(2n+1)^2\int_{|\omega|\ge N/16}|\hat\chi|^2d\omega\le CN^{-2} .\qedhere
+\]
+\end{proof}
+
+Let $f=P_NU$. It is real and odd, since $U$ is, and $\norm f\le\norm U\le1$. Write $A_f$ and $A_U$ for the function $A$
+formed with $f$ and with $U$. The map $\alpha\mapsto\alpha_-$ is Lipschitz with constant one, so
+$|A_f(z)-A_U(z)|\le2\norm{f-U}\le C/N$ for all $z$. As $\chi\ge0$,
+\[
+ A_U(z)=\int_\R\chi_W(y)\chi_W(y+z)\bigl(s(Ky)s(Ky+Kz)\bigr)_-\,dy .
+\]
+Replacing $\chi_W(y+z)$ by $\chi_W(y)$ costs at most $Cz/W$. If $b$ is a $2\pi$-periodic function with $0\le b\le1$ and
+mean $\bar b$, a primitive of $b(Ky)-\bar b$ is bounded by $C/K$, so
+$|\int\chi_W^2(y)(b(Ky)-\bar b)dy|\le CK^{-1}\norm{(\chi_W^2)'}_1\le C/(KW)$. Thus
+\[
+ A_U(z)\ge a(Kz)-C\Bigl(\frac zW+\frac1{KW}\Bigr).
+\]
+Integrating over $1/K\le z\le W$ and using \eqref{eq:amean} and \eqref{eq:m} we find
+\[
+ G(f)\ge\tfrac12(1-C/n)\log(KW)-C\ge\tfrac12\log N-\tfrac12\log\log N-C ,
+\]
+since $KW=N/(16n)$. For large $N$ this shows in particular that $f\ne0$. As $\norm f\le1$, this proves the lower bounds
+in Theorem~\ref{thm:line}.
+
+\section{Open problems}\label{sec:questions}
+
+\begin{enumerate}
+\item Does $\max G(f)/\norm f^2-\frac12\log N+\frac12\log\log N$ converge as $N\to\infty$, on the circle or in $V_N$?
+The proof bounds the three ranges of $z$ separately, and Lemma~\ref{lem:short} loses a constant factor in the cost of
+a sign change.
+\item Suppose that $\norm{f^{(k)}}\le N^k\norm f$ on the circle for a fixed $k\ge1$. If $f$ has $K$ sign changes, each over
+a length $\delta$, then $K\delta^{1-2k}$ is at most of order $N^{2k}$, and the count in the introduction with $K\delta$ in
+place of $K/N$ suggests the second term $-\frac{2k-1}{4k}\log\log N$. Theorem~\ref{thm:sobolev} is the case $k=1$, and
+the coefficient tends to that of Theorem~\ref{thm:circle} as $k\to\infty$. Is this correct for $k\ge2$? The step that is
+missing is a bound for $u^2$ on the interval $I$ of Lemma~\ref{lem:short} by $f^{(k)}$, since a bound for the higher
+derivatives of $f$ on $I$ alone does not control $f'$ there.
+\item For $\varphi(y)=y^2/2$ in \eqref{eq:profile}, what is the leading constant for the smaller quantity
+in which the integral in $y$ is taken before the negative part? The bound by $G(f)$ ignores all cancellation in that
+integral, and the square waves of Section~\ref{sec:lower} do not keep their phase under a displacement that varies with $y$.
+\item In dimension $d\ge2$ consider the kernel $|x-y|^{-d}$ and polynomials of degree at most $N$ on the torus. The
+integral over directions of the one-dimensional bounds gives an upper bound for the interaction, but a function whose sign
+changes across parallel hyperplanes loses directions almost parallel to them. What is the second term?
+\end{enumerate}
+
+\section*{Code and data availability}
+The program \texttt{interaction.py}, which draws the figures and computes the values in Figure~\ref{fig:second}, and its
+output \texttt{interaction.out} accompany this paper at
+\url{https://github.com/yspennstate/interaction-of-positive-and-negative-parts}. The proofs use no computation. Math
+Brain, a shared research memory, is described at \url{https://github.com/yspennstate/math-brain-public}, and its research
+atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected
+to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and
+methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and
+innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant
+number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by
+Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\begingroup\large
+\section*{Declaration of generative AI and AI-assisted technologies}
+\par\endgroup
+This paper is part of a broader research project on the use of AI systems to prove mathematical results. An OpenAI Codex
+agent (GPT-6.3 Astra) studied the displacement $y^2/2$ in \eqref{eq:profile} on $V_N$, with the integral in $y$ taken
+first, and proved an upper bound with leading constant $\frac12$. A Claude Sonnet 5.6 (Anthropic) agent proposed the identity
+\eqref{eq:profile} and proved the expansion on $V_N$ up to $O(\log\log N)$. A Claude Opus 5.6 (Anthropic) agent proposed the
+second terms, stated and proved the theorems in the form given here, wrote and ran the program and drafted the text.
+The representation of the logarithmic Laplacian \cite{CW} and the monotonicity of the energy under $f\mapsto|f|$ \cite{MN}
+were known; the asymptotic expansions are the contribution of this paper. The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{9}
+\bibitem{CW} H.~Chen and T.~Weth, The Dirichlet problem for the logarithmic Laplacian, \emph{Comm. Partial Differential
+Equations} \textbf{44} (2019), 1100--1139. \href{https://arxiv.org/abs/1710.03416}{arXiv:1710.03416}.
+\bibitem{DL} R.~A.~DeVore and G.~G.~Lorentz, \emph{Constructive Approximation}, Springer, 1993.
+\bibitem{MN} R.~Musina and A.~I.~Nazarov, Strong maximum principles for fractional Laplacians, \emph{Proc. Roy. Soc.
+Edinburgh Sect. A} \textbf{149} (2019), 1223--1240. \href{https://arxiv.org/abs/1612.01043}{arXiv:1612.01043}.
+\bibitem{MN2} R.~Musina and A.~I.~Nazarov, A note on truncations in fractional Sobolev spaces, \emph{Bull. Math. Sci.} \textbf{9} (2019), 1950001.
+\href{https://doi.org/10.1142/S1664360719500012}{doi:10.1142/S1664360719500012},
+\href{https://arxiv.org/abs/1701.04425}{arXiv:1701.04425}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026.
+\url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026.
+\url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}
+{\small\pdflinkmargin=0pt\relax\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{2.0}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.08\linewidth}}
+\hline Symbol & Meaning & Section & Page\\ \hline\endhead
+\hline\endfoot
+$X$, $\R$, $\T$ & the line or the circle; the line; the circle of length $2\pi$ & \hyperref[sec:intro]{\ref*{sec:intro}} & \hyperref[nt:X]{\pageref*{nt:X}}\\
+$f_+$, $f_-$, $(\cdot)_-$ & positive part; negative part $\max(-f,0)$ & \hyperref[sec:intro]{\ref*{sec:intro}} & \hyperref[nt:pm]{\pageref*{nt:pm}}\\
+$G(f)$ & interaction of $f_+$ and $f_-$ with kernel $|x-y|^{-1}$ & \hyperref[sec:intro]{\ref*{sec:intro}} & \hyperref[nt:G]{\pageref*{nt:G}}\\
+$N$ & bound for the degree, or for $\norm{f'}/\norm f$ & \hyperref[sec:intro]{\ref*{sec:intro}} & \hyperref[nt:N]{\pageref*{nt:N}}\\
+$V_N$ & polynomials of degree at most $N$ times $e^{-x^2/2}$ & \hyperref[sec:intro]{\ref*{sec:intro}} & \hyperref[nt:V]{\pageref*{nt:V}}\\
+$K$ & number of sign changes of $f$ (a second use of the letter) & \hyperref[sec:intro]{\ref*{sec:intro}} & \hyperref[nt:Ksign]{\pageref*{nt:Ksign}}\\
+$H^1(\T)$ & functions on the circle with square integrable derivative & \hyperref[sec:intro]{\ref*{sec:intro}} & \hyperref[nt:H1]{\pageref*{nt:H1}}\\
+$M$, $C_M$ & allowed distance from the maximum; the constant that depends on it & \hyperref[sec:intro]{\ref*{sec:intro}} & \hyperref[nt:M]{\pageref*{nt:M}}\\
+$\rho$ & probability density $\frac2\pi(1+y^2)^{-2}$ & \hyperref[sec:intro]{\ref*{sec:intro}} & \hyperref[nt:rho]{\pageref*{nt:rho}}\\
+$\rho_\lambda$ & the density $\rho$ rescaled to length $\lambda$ & \hyperref[sec:intro]{\ref*{sec:intro}} & \hyperref[nt:rhol]{\pageref*{nt:rhol}}\\
+$\varphi$ & positive displacement profile & \hyperref[sec:intro]{\ref*{sec:intro}} & \hyperref[nt:varphi]{\pageref*{nt:varphi}}\\
+$C$ & absolute constant, may change from line to line & \hyperref[sec:prelim]{\ref*{sec:prelim}} & \hyperref[nt:C]{\pageref*{nt:C}}\\
+$\hat f$ & unitary Fourier transform & \hyperref[sec:prelim]{\ref*{sec:prelim}} & \hyperref[nt:hat]{\pageref*{nt:hat}}\\
+$A(z)$, $A_f$, $A_U$ & integral of the negative part of $f(x)f(x+z)$; an index names the function & \hyperref[sec:prelim]{\ref*{sec:prelim}} & \hyperref[nt:A]{\pageref*{nt:A}}\\
+$B_f(z)$ & correlation of $f$ with its translate by $z$ & \hyperref[sec:prelim]{\ref*{sec:prelim}} & \hyperref[nt:B]{\pageref*{nt:B}}\\
+$R_0$ & largest displacement, $\pi$ or $\infty$ & \hyperref[sec:prelim]{\ref*{sec:prelim}} & \hyperref[nt:R0]{\pageref*{nt:R0}}\\
+$\lambda$ & length of the local average & \hyperref[sec:upper]{\ref*{sec:upper}} & \hyperref[nt:lambda]{\pageref*{nt:lambda}}\\
+$g$ & the function $|f|$ & \hyperref[sec:upper]{\ref*{sec:upper}} & \hyperref[nt:g]{\pageref*{nt:g}}\\
+$u$ & local average of $|f|$ at length $\lambda$ & \hyperref[sec:upper]{\ref*{sec:upper}} & \hyperref[nt:u]{\pageref*{nt:u}}\\
+$v$ & difference $|f|-u$ & \hyperref[sec:upper]{\ref*{sec:upper}} & \hyperref[nt:v]{\pageref*{nt:v}}\\
+$D$ & norm of $v$ & \hyperref[sec:upper]{\ref*{sec:upper}} & \hyperref[nt:D]{\pageref*{nt:D}}\\
+$R$, $S$ & upper end of the range of displacements; ratio $R/\lambda$ & \hyperref[sec:upper]{\ref*{sec:upper}} & \hyperref[nt:R]{\pageref*{nt:R}}\\
+$\mu$, $\omega_0$ & spectral measure of $|f|$; threshold frequency $(\lambda R)^{-1/2}$ & \hyperref[sec:upper]{\ref*{sec:upper}} & \hyperref[nt:mu]{\pageref*{nt:mu}}\\
+$h$ & shortest length, at which $f$ is regular & \hyperref[sec:upper]{\ref*{sec:upper}} & \hyperref[nt:h]{\pageref*{nt:h}}\\
+$\Phi$, $\Phi_h$ & smooth frequency cutoff; its rescaling to length $h$ & \hyperref[sec:upper]{\ref*{sec:upper}} & \hyperref[nt:Phi]{\pageref*{nt:Phi}}\\
+$r$ & part of $f$ removed by the frequency cutoff & \hyperref[sec:upper]{\ref*{sec:upper}} & \hyperref[nt:r]{\pageref*{nt:r}}\\
+$w$ & sum $|v(x)|+|v(x+z)|$ & \hyperref[sec:upper]{\ref*{sec:upper}} & \hyperref[nt:wsum]{\pageref*{nt:wsum}}\\
+$I$ & interval on which $|f|$ goes from $0$ to $u/4$ & \hyperref[sec:upper]{\ref*{sec:upper}} & \hyperref[nt:I]{\pageref*{nt:I}}\\
+$\kappa$, $\kappa_h$, $C_1$, $c_0$ & $|\Phi'|$; its rescaling; constants in \eqref{eq:bernstein} and after it & \hyperref[sec:upper]{\ref*{sec:upper}} & \hyperref[nt:kappa]{\pageref*{nt:kappa}}\\
+$\kappa^*$, $\kappa^*_h$ & largest value of $\kappa$ at distance at most $1$; its rescaling & \hyperref[sec:upper]{\ref*{sec:upper}} & \hyperref[nt:kappastar]{\pageref*{nt:kappastar}}\\
+$L$ & logarithmic length, later $\log N$ & \hyperref[sec:upper]{\ref*{sec:upper}} & \hyperref[nt:L]{\pageref*{nt:L}}\\
+$Q$ & constant in the hypothesis of the summation lemma & \hyperref[sec:upper]{\ref*{sec:upper}} & \hyperref[nt:Q]{\pageref*{nt:Q}}\\
+$\eta$ & error size, the sum $D^2+1/L$ & \hyperref[sec:upper]{\ref*{sec:upper}} & \hyperref[nt:eta]{\pageref*{nt:eta}}\\
+$z_1$ & displacement separating the two bounds for $A$ & \hyperref[sec:upper]{\ref*{sec:upper}} & \hyperref[nt:z1]{\pageref*{nt:z1}}\\
+$h_j$ & normalized Hermite function of degree $j$ & \hyperref[sec:proofs]{\ref*{sec:proofs}} & \hyperref[nt:hj]{\pageref*{nt:hj}}\\
+$\sigma$ & square wave, the sign of the sine & \hyperref[sec:lower]{\ref*{sec:lower}} & \hyperref[nt:sigma]{\pageref*{nt:sigma}}\\
+$s$, $s_\nu$ & smoothed square wave; its Fourier coefficients & \hyperref[sec:lower]{\ref*{sec:lower}} & \hyperref[nt:s]{\pageref*{nt:s}}\\
+$a(x)$ & mean of the negative part of $s(\theta)s(\theta+x)$ & \hyperref[sec:lower]{\ref*{sec:lower}} & \hyperref[nt:a]{\pageref*{nt:a}}\\
+$m$ & mean of $|s|$ & \hyperref[sec:lower]{\ref*{sec:lower}} & \hyperref[nt:m]{\pageref*{nt:m}}\\
+$n$ & ceiling $\lceil\log N\rceil$ of the logarithm of $N$ & \hyperref[sec:lower]{\ref*{sec:lower}} & \hyperref[nt:n]{\pageref*{nt:n}}\\
+$J_n$ & Jackson kernel of degree at most $n$ & \hyperref[sec:lower]{\ref*{sec:lower}} & \hyperref[nt:J]{\pageref*{nt:J}}\\
+$\chi$ & envelope on the line & \hyperref[sec:lower]{\ref*{sec:lower}} & \hyperref[nt:chi]{\pageref*{nt:chi}}\\
+$W$, $K$, $\chi_W$ & width of the envelope; base frequency of the wave; envelope rescaled to $W$ & \hyperref[sec:lower]{\ref*{sec:lower}} & \hyperref[nt:W]{\pageref*{nt:W}}\\
+$U$ & square wave times envelope & \hyperref[sec:lower]{\ref*{sec:lower}} & \hyperref[nt:U]{\pageref*{nt:U}}\\
+$P_N$ & orthogonal projection onto $V_N$ & \hyperref[sec:lower]{\ref*{sec:lower}} & \hyperref[nt:P]{\pageref*{nt:P}}\\
+$\psi_{q,p}$, $\mathcal S$, $\varrho$ & coherent state; coherent state transform; $(q^2+p^2)/2$ & \hyperref[sec:lower]{\ref*{sec:lower}} & \hyperref[nt:coh]{\pageref*{nt:coh}}\\
+\end{longtable}\clearpage}
+\end{document}
